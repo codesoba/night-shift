@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIGHT SHIFT_ · maquette de page boutique</title>
+<style>
+  :root {
+    --navy: #0D1B2A; --navy-deep: #07111c; --panel: #102536; --line: #1d3a4f;
+    --amber: #F9B233; --amber-dim: #a8661a; --teal: #00B3B8; --paper: #E6E6D6;
+    --text: #c9d6df; --muted: #8aa1b1; --red: #e5534b;
+    --title: "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif;
+    --body: "Segoe UI", "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--navy-deep); }
+  body {
+    margin: 0; color: var(--text); font: 16px/1.6 var(--body);
+    background:
+      linear-gradient(180deg, rgba(7,17,28,.35) 0, rgba(7,17,28,.92) 520px, var(--navy-deep) 900px),
+      url("img/hero.jpg") center top / 1900px auto no-repeat, var(--navy-deep);
+  }
+  .mock-banner {
+    background: repeating-linear-gradient(-45deg, #2a1a05 0 14px, #201404 14px 28px);
+    color: var(--amber); text-align: center; font: 600 14px/1 var(--title); letter-spacing: .14em;
+    padding: 9px; text-transform: uppercase; border-bottom: 1px solid var(--amber-dim);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* top bar */
+  .crumbs { padding: 26px 0 6px; color: var(--muted); font-size: 14px; }
+  .crumbs b { color: var(--teal); font-weight: 600; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-bottom: 14px; }
+  .head h1 { margin: 0; font: italic 700 44px/1 var(--title); color: #fff; letter-spacing: .02em; }
+  .head h1 span { color: var(--amber); }
+  .community { font: 600 14px var(--title); letter-spacing: .1em; color: var(--muted); border: 1px solid var(--line); padding: 8px 14px; background: rgba(13,27,42,.7); }
+
+  /* media + side */
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 324px; gap: 16px; background: rgba(7,17,28,.72); padding: 14px; border: 1px solid var(--line); }
+  .stage { position: relative; aspect-ratio: 16/9; background: #000; overflow: hidden; }
+  .stage img, .stage video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  .stage [hidden] { display: none; }
+  .thumbs button { position: relative; }
+  .thumbs button .tri { position: absolute; inset: 0; display: grid; place-items: center; color: var(--amber); font-size: 24px; text-shadow: 0 0 6px #000; }
+  .trailer-block { margin: 18px 0 8px; }
+  .trailer-block video { width: 100%; display: block; border: 1px solid var(--amber-dim); background: #000; }
+  .stage .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 10px; background: linear-gradient(transparent, rgba(0,0,0,.85)); color: var(--paper); font-size: 15px; }
+  .stage .play { position: absolute; top: 12px; left: 12px; background: var(--amber); color: #111; font: 700 13px var(--title); letter-spacing: .12em; padding: 5px 10px; }
+  .thumbs { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; padding-bottom: 6px; }
+  .thumbs button { flex: 0 0 116px; aspect-ratio: 16/9; padding: 0; border: 2px solid transparent; background: #000; cursor: pointer; opacity: .6; }
+  .thumbs button.on, .thumbs button:hover { border-color: var(--amber); opacity: 1; }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .side img.capsule { width: 100%; display: block; border: 1px solid var(--line); }
+  .side p.blurb { font-size: 15px; color: var(--paper); margin: 12px 0; }
+  .meta { font-size: 14px; display: grid; grid-template-columns: 112px 1fr; row-gap: 4px; margin: 12px 0; }
+  .meta dt { color: var(--muted); text-transform: uppercase; font-size: 12px; letter-spacing: .08em; padding-top: 2px; }
+  .meta dd { margin: 0; color: var(--teal); }
+  .meta dd.pos { color: #7fd6a8; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tags span { background: rgba(0,179,184,.12); color: #8fe3e5; border: 1px solid rgba(0,179,184,.3); font-size: 13px; padding: 2px 9px; }
+
+  /* buy boxes */
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 324px; gap: 24px; margin-top: 24px; }
+  .buy { position: relative; background: linear-gradient(90deg, #12324a, #0f2536); border: 1px solid var(--line); padding: 18px 20px 26px; margin-bottom: 26px; }
+  .buy h2 { margin: 0; font: 600 21px var(--title); color: #fff; }
+  .buy p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .buy .act { position: absolute; right: 16px; bottom: -18px; display: flex; background: #000; padding: 3px; }
+  .buy .price { padding: 8px 14px; font: 600 16px var(--title); color: var(--paper); background: #0b1620; }
+  .buy .btn { padding: 8px 16px; font: 700 15px var(--title); letter-spacing: .06em; color: #111; background: linear-gradient(var(--amber), #e39a12); cursor: pointer; }
+  .buy .btn.teal { background: linear-gradient(#22d2d6, var(--teal)); }
+  .buy.demo { border-left: 3px solid var(--teal); }
+  .buy.full { border-left: 3px solid var(--amber); }
+
+  /* about */
+  h3.sec { font: 600 14px var(--title); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 6px; margin: 34px 0 16px; }
+  .about h2.big {
+    font: italic 700 34px/1.05 var(--title); color: var(--amber); margin: 34px 0 10px; letter-spacing: .01em;
+    text-shadow: 0 0 18px rgba(249,178,51,.25);
+  }
+  .about h2.big small { display: block; font: 600 14px var(--title); letter-spacing: .22em; color: var(--teal); font-style: normal; margin-bottom: 6px; text-shadow: none; }
+  .about p { margin: 0 0 14px; }
+  .about strong { color: var(--paper); }
+  .about em.k { font-style: normal; color: var(--amber); }
+  .about img.wide { width: 100%; display: block; margin: 16px 0 6px; border: 1px solid var(--line); }
+  .about .legend { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  .pitch { font: italic 600 26px/1.3 var(--title); color: var(--paper); border-left: 4px solid var(--amber); padding: 6px 0 6px 18px; margin: 8px 0 24px; }
+  .pitch span { color: var(--amber); }
+
+  .loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 8px; counter-reset: s; }
+  .loop div { background: var(--panel); border-top: 3px solid var(--teal); padding: 12px; font-size: 14px; }
+  .loop div::before { counter-increment: s; content: "0" counter(s); display: block; font: 700 26px var(--title); color: var(--teal); }
+  .loop b { display: block; color: #fff; font-family: var(--title); font-size: 17px; letter-spacing: .04em; margin-bottom: 4px; }
+
+  .dice { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: center; background: #0a1520; border: 1px solid var(--amber-dim); padding: 18px; margin: 18px 0; }
+  .dice .roll { text-align: center; font: 700 44px var(--title); color: var(--amber); }
+  .dice .roll small { display: block; font: 600 13px var(--title); color: var(--muted); letter-spacing: .14em; }
+  .dice ul { margin: 0; padding-left: 18px; }
+
+  .nights { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  .night { background: var(--panel); border: 1px solid var(--line); }
+  .night img { width: 100%; display: block; }
+  .night div { padding: 10px 14px 14px; font-size: 14px; }
+  .night b { display: block; font: 700 18px var(--title); color: var(--amber); letter-spacing: .06em; }
+
+  .cast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+  .who { display: grid; grid-template-columns: 84px 1fr; gap: 12px; background: var(--panel); border: 1px solid var(--line); padding: 10px; font-size: 13.5px; line-height: 1.45; }
+  .who img { width: 84px; height: 84px; object-fit: cover; display: block; }
+  .who b { color: #fff; font: 700 16px var(--title); letter-spacing: .03em; display: block; }
+  .who i { color: var(--teal); font-style: normal; font-size: 12px; letter-spacing: .06em; display: block; margin-bottom: 4px; }
+
+  .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+  .paths div { padding: 14px; background: linear-gradient(180deg, #13283a, #0c1a27); border: 1px solid var(--line); font-size: 14px; }
+  .paths b { display: block; font: 700 19px var(--title); color: var(--paper); margin-bottom: 4px; }
+  .paths div:nth-child(1) b { color: var(--teal); } .paths div:nth-child(2) b { color: var(--amber); } .paths div:nth-child(3) b { color: var(--red); }
+
+  ul.feat { list-style: none; padding: 0; margin: 10px 0; }
+  ul.feat li { padding: 7px 0 7px 26px; position: relative; border-bottom: 1px dashed var(--line); }
+  ul.feat li::before { content: "▸"; position: absolute; left: 4px; color: var(--amber); }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pair img { width: 100%; border: 1px solid var(--line); display: block; }
+
+  /* right column */
+  .box { background: rgba(16,37,54,.8); border: 1px solid var(--line); padding: 14px 16px; margin-bottom: 16px; font-size: 14px; }
+  .box h4 { margin: 0 0 8px; font: 600 13px var(--title); letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+  .box .row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(29,58,79,.6); }
+  .box .row:last-child { border: 0; }
+  .box .row span:last-child { color: var(--paper); }
+  .ok { color: #7fd6a8 !important; }
+  .studio { text-align: center; }
+  .studio .mt { font: italic 700 40px var(--title); color: var(--amber); }
+  .studio .mt span { color: var(--teal); }
+
+  .req { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 14px; }
+  .req b { color: var(--paper); }
+  .req ul { list-style: none; padding: 0; margin: 6px 0; }
+  .req li { padding: 2px 0; }
+  .req li span { color: var(--muted); display: inline-block; width: 120px; }
+
+  footer { margin: 40px 0 0; padding: 22px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 860px) {
+    .top, .cols { grid-template-columns: 1fr; }
+    .loop, .cast, .paths { grid-template-columns: 1fr 1fr; }
+    .nights, .pair, .req { grid-template-columns: 1fr; }
+    .head h1 { font-size: 34px; }
+  }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    body { background: var(--navy-deep); -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 13px; }
+    .thumbs { flex-wrap: wrap; overflow: visible; }
+    .thumbs button { flex-basis: 92px; }
+    .night, .who, .dice, .buy, .loop div, .paths div, img.wide, .pair { break-inside: avoid; }
+    .about h2.big { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mock-banner">Maquette · page boutique non officielle · NIGHT SHIFT_ est en développement</div>
+
+<div class="wrap">
+  <div class="crumbs">Tous les jeux &rsaquo; Jeux indépendants &rsaquo; <b>NIGHT SHIFT_</b></div>
+  <div class="head">
+    <h1>NIGHT SHIFT<span>_</span></h1>
+    <div class="community">HUB DE LA COMMUNAUTÉ</div>
+  </div>
+
+  <section class="top">
+    <div>
+      <div class="stage">
+        <video id="stage-video" src="img/trailer.mp4" poster="img/trailer_poster.jpg" controls preload="metadata" playsinline></video>
+        <span class="play" id="stage-tag">▶ BANDE-ANNONCE · 1:02</span>
+        <img id="stage-img" src="img/hack.jpg" alt="" hidden>
+        <div class="cap" id="stage-cap" hidden></div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <aside class="side">
+      <img class="capsule" src="img/capsule.jpg" alt="NIGHT SHIFT">
+      <p class="blurb">Un roguelite d'espionnage sur un écran d'ordinateur. Chaque nuit, tu pirates un réseau étranger et tu voles autant que tu oses… puis tu lances le dé pour voir si tu ressors.</p>
+      <dl class="meta">
+        <dt>Évaluations</dt><dd class="pos">Pas encore d'évaluations</dd>
+        <dt>Date de sortie</dt><dd>À venir · démo au Steam Next Fest</dd>
+        <dt>Développeur</dt><dd>Midnight Terminal</dd>
+        <dt>Éditeur</dt><dd>Midnight Terminal</dd>
+      </dl>
+      <div class="tags">
+        <span>Roguelite</span><span>Hacking</span><span>Espionnage</span><span>Stratégie</span><span>Pixel art</span><span>Dés</span><span>Choix importants</span><span>Plusieurs fins</span><span>Atmosphérique</span><span>Indépendant</span>
+      </div>
+    </aside>
+  </section>
+
+  <div class="cols">
+    <main>
+      <div class="buy demo">
+        <h2>Télécharger la démo de NIGHT SHIFT_</h2>
+        <p>L'acte I complet : 8 nuits, la valise, la carte des contrats et le duel contre Wren.</p>
+        <div class="act"><span class="btn teal">TÉLÉCHARGER</span></div>
+      </div>
+      <div class="buy full">
+        <h2>Acheter NIGHT SHIFT_</h2>
+        <p>3 actes, 3 fins, 6 genres de nuit. Ajoute-le à ta liste de souhaits pour être prévenu de la sortie.</p>
+        <div class="act"><span class="price">9,99 $</span><span class="btn">AJOUTER À MA LISTE DE SOUHAITS</span></div>
+      </div>
+
+      <div class="about">
+        <h3 class="sec">À propos de ce jeu</h3>
+
+        <p class="pitch">Vole autant que tu oses.<br><span>Puis lance le dé.</span></p>
+
+        <p>Tu travailles de nuit pour <strong>la Direction</strong>, un service de renseignement qui n'existe sur aucun organigramme. Ton bureau : un vieil écran cathodique, une tasse froide et la pluie sur les vitres. Ton travail : entrer dans les réseaux d'ambassades, de ministères et de banques, prendre ce qu'on t'a demandé… et tout ce que tu peux porter en plus.</p>
+        <p>Mais chaque fichier pèse. Chaque serrure forcée fait du bruit. Et à la fin de la nuit, il faut sortir.</p>
+
+        <h2 class="big"><small>LA BOUCLE</small>Une nuit, un pari</h2>
+        <div class="loop">
+          <div><b>Choisis</b>Un contrat sur la carte du monde, une ville, un objectif et une contrainte.</div>
+          <div><b>Prépare</b>Ta valise d'outils et ta couverture : 3 fausses identités, 3 manières d'entrer.</div>
+          <div><b>Pirate</b>Chaque action coûte du TEMPS et fait monter la suspicion. Tu décides quand t'arrêter.</div>
+          <div><b>Sors</b>Un d20 contre un seuil visible. Propre, en fuite… ou grillé.</div>
+        </div>
+        <img class="wide" src="img/hack.jpg" alt="">
+        <div class="legend">Le bureau : 8 dossiers, leurs serrures, leur valeur, et ta chance de sortir, recalculée à chaque clic.</div>
+
+        <h2 class="big"><small>LE RISQUE EST AFFICHÉ</small>Aucun jet caché, jamais</h2>
+        <div class="dice">
+          <div class="roll">d20 ≥ 11<small>SORTIR MAINTENANT · 50 %</small></div>
+          <ul>
+            <li><strong>Le poids du butin</strong> fait monter le seuil de sortie. Plus tu prends, plus le dé est dur.</li>
+            <li><strong>Tes outils</strong> font baisser les seuils : discrétion, attaque, fuite.</li>
+            <li><strong>L'inspiration</strong> se gagne sur les coups d'éclat et sert à relancer un jet raté (3 maximum).</li>
+            <li>Le 20 naturel passe toujours. Le 1 naturel ne pardonne pas.</li>
+          </ul>
+        </div>
+        <p>Le jeu te montre le seuil, la probabilité et ce que tu perds si ça tourne mal <em class="k">avant</em> chaque décision. Le suspense ne vient pas de ce que tu ignores : il vient de ce que tu choisis de risquer quand tu sais déjà tout.</p>
+
+        <h2 class="big"><small>6 GENRES DE NUIT</small>Jamais deux fois le même travail</h2>
+        <p>Les dossiers ne sont qu'un début. Au fil de la carrière, les contrats changent de forme, chacun avec ses règles :</p>
+        <div class="nights">
+          <div class="night"><img src="img/night_vault.jpg" alt=""><div><b>THE COMBINATION</b>Lis leurs fichiers pour trouver les indices, puis devine le mot de passe du coffre. Trois essais. Chaque erreur fait du bruit.</div></div>
+          <div class="night"><img src="img/night_trace.jpg" alt=""><div><b>THE HUNT</b>Traverse leur réseau nœud par nœud vers les données. Un processus chasseur te suit, un nœud tous les deux tours. Coupe des liens pour le ralentir.</div></div>
+          <div class="night"><img src="img/night_defense.jpg" alt=""><div><b>HOLD THE LINE</b>Cette fois, c'est toi qu'on attaque. Le serveur d'un client tombe : corrige, leurre, remonte la piste de l'intrus, tour après tour.</div></div>
+          <div class="night"><img src="img/night_call.jpg" alt=""><div><b>PRETEXT CALL</b>Pas de clavier : un téléphone. Baratine ton interlocuteur réplique après réplique, chacune un d20 contre un seuil affiché, avant qu'il ne raccroche.</div></div>
+        </div>
+        <p>Et aussi <strong>WIRETAP</strong>, une conversation écoutée ligne par ligne où il faut marquer les phrases qui comptent, et les imprévus <strong>MEANWHILE</strong> en pleine nuit de dossiers : le poste du garde qui sonne, une femme de ménage qui entre, un fichier laissé par une autre équipe.</p>
+
+        <h2 class="big"><small>LES RIVAUX</small>Quelqu'un d'autre est sur le serveur</h2>
+        <p>À la fin de chaque acte, un autre pirate entre sur la même machine que toi. Il vole tes cibles, change les mots de passe, renifle ta connexion. Tue son processus, laisse-le faire, ou remonte sa session : chaque réponse a son prix, et le dé décide.</p>
+        <img class="wide" src="img/duel.jpg" alt="">
+        <div class="legend">Wren, hackeuse sans drapeau, frappe en pleine nuit. Chaque rival a sa musique, ses coups et sa façon de te provoquer.</div>
+
+        <h2 class="big"><small>ENTRE LES NUITS</small>Une carrière, pas une partie</h2>
+        <div class="pair">
+          <img src="img/case.jpg" alt="">
+          <img src="img/map.jpg" alt="">
+        </div>
+        <ul class="feat">
+          <li><strong>La valise</strong> : dépense tes gains en outils (cape fantôme, téléphone jetable, renifleur de pots de miel, coupe-circuit…). La place est limitée, les choix aussi.</li>
+          <li><strong>La carte des contrats</strong> : Londres, Paris, Quantico… chaque ville propose un contrat différent. Le prix est clair, le piège ne l'est pas toujours.</li>
+          <li><strong>Les couvertures</strong> : stagiaire en conformité, attaché commercial, ingénieur du son. Chaque identité a ses avantages pour la nuit.</li>
+          <li><strong>La fuite</strong> : si tout tourne mal, tu peux encore courir. Nouvelle identité, malus pour la nuit suivante. Rate la fuite, et c'est fini.</li>
+        </ul>
+        <div class="pair">
+          <img src="img/clean.jpg" alt="">
+          <img src="img/escape.jpg" alt="">
+        </div>
+        <div class="legend">Une sortie propre sous la pluie, ou une fuite devant les gyrophares : chaque fin de nuit a son tableau en pixel art.</div>
+
+        <h2 class="big"><small>3 ACTES · 3 FINS</small>Pour qui travailles-tu vraiment ?</h2>
+        <p>Trois actes, une carrière : d'analyste de nuit à officier traitant, avec un agent de terrain à appeler en renfort. À chaque grade, un nouvel outil arrive sur ton bureau. Les gens autour de toi se souviennent de ce que tu as fait pour eux, ou contre eux. À la fin de l'acte II, tu choisis ton camp :</p>
+        <div class="paths">
+          <div><b>Loyal</b>Tu restes fidèle à la Direction, jusqu'à la salle de commandement.</div>
+          <div><b>Agent double</b>Même bureau, deuxième vie. Rourke commence à se douter de quelque chose.</div>
+          <div><b>Black hat</b>Tu brûles ton badge et tu rejoins les machines de Wren.</div>
+        </div>
+
+        <h3 class="sec">Les visages de la nuit</h3>
+        <div class="cast">
+          <div class="who"><img src="img/p_contact.jpg" alt=""><div><b>Léna Krämer</b><i>CONTACT · EUROPE DE L'EST</i>Ta voix dans l'oreillette. Elle t'a tout appris.</div></div>
+          <div class="who"><img src="img/p_varga.jpg" alt=""><div><b>Ines Varga</b><i>DIRECTRICE</i>Elle signe tes contrats. Elle lit aussi tes rapports.</div></div>
+          <div class="who"><img src="img/p_rourke.jpg" alt=""><div><b>Colm Rourke</b><i>DIRECTEUR ADJOINT</i>Contre-espionnage. Il savait que ce serait toi.</div></div>
+          <div class="who"><img src="img/p_pixel.jpg" alt=""><div><b>Jonas « Pixel » Okafor</b><i>TECHNICIEN</i>Il fabrique tes outils et refuse de les déclarer.</div></div>
+          <div class="who"><img src="img/p_vane.jpg" alt=""><div><b>Silas Vane</b><i>FIXER · KESTREL</i>Il achète ce que la Direction jette. Toi, par exemple.</div></div>
+          <div class="who"><img src="img/p_wren.jpg" alt=""><div><b>Wren</b><i>INDÉPENDANTE · SANS DRAPEAU</i>Même porte, même nuit. Elle te laisse les miettes.</div></div>
+        </div>
+
+        <h2 class="big"><small>EN BREF</small>Ce qui t'attend</h2>
+        <ul class="feat">
+          <li><strong>Un roguelite de prise de risque</strong> : chaque nuit est courte et tendue, la carrière est longue.</li>
+          <li><strong>6 genres de nuit</strong> et des imprévus en pleine mission.</li>
+          <li><strong>4 rivaux</strong>, 4 duels, une bande-son propre à chacun.</li>
+          <li><strong>3 actes, 3 fins</strong>, et des relations qui changent l'histoire.</li>
+          <li><strong>Des probabilités toujours affichées</strong> : tu perds parce que tu as parié, jamais parce que le jeu t'a caché quelque chose.</li>
+          <li><strong>Un pouls qui s'emballe</strong> : le cœur de ton espion bat plus vite avec la suspicion, et la musique avec lui.</li>
+          <li><strong>Jouable à la manette</strong> et sur Steam Deck, avec des invites Xbox, PlayStation ou clavier.</li>
+        </ul>
+
+        <h3 class="sec">Configuration requise</h3>
+        <div class="req">
+          <div><b>MINIMALE</b>
+            <ul>
+              <li><span>Système</span>Windows 10 64 bits</li>
+              <li><span>Processeur</span>Double cœur 2 GHz</li>
+              <li><span>Mémoire</span>4 Go de RAM</li>
+              <li><span>Graphismes</span>OpenGL 3.3</li>
+              <li><span>Espace disque</span>500 Mo</li>
+            </ul>
+          </div>
+          <div><b>RECOMMANDÉE</b>
+            <ul>
+              <li><span>Système</span>Windows 11 64 bits</li>
+              <li><span>Processeur</span>Quatre cœurs</li>
+              <li><span>Mémoire</span>8 Go de RAM</li>
+              <li><span>Graphismes</span>Toute carte de moins de 10 ans</li>
+              <li><span>Manette</span>Prise en charge complète</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <aside>
+      <div class="box">
+        <h4>Caractéristiques</h4>
+        <div class="row"><span>Solo</span><span class="ok">✔</span></div>
+        <div class="row"><span>Compatible manette</span><span class="ok">✔</span></div>
+        <div class="row"><span>Steam Deck</span><span class="ok">Visé</span></div>
+        <div class="row"><span>Sauvegarde</span><span>3 emplacements</span></div>
+      </div>
+      <div class="box">
+        <h4>Langues</h4>
+        <div class="row"><span>Anglais</span><span class="ok">Interface · texte</span></div>
+        <div class="row"><span>Français</span><span>Prévu</span></div>
+      </div>
+      <div class="box">
+        <h4>En chiffres</h4>
+        <div class="row"><span>Actes</span><span>3</span></div>
+        <div class="row"><span>Fins</span><span>3</span></div>
+        <div class="row"><span>Genres de nuit</span><span>6</span></div>
+        <div class="row"><span>Rivaux</span><span>4</span></div>
+        <div class="row"><span>Couvertures</span><span>18</span></div>
+      </div>
+      <div class="box studio">
+        <h4>Studio</h4>
+        <div class="mt">MT<span>_</span></div>
+        <div>Midnight Terminal</div>
+        <div style="color:var(--muted);font-size:13px">Jeux de nuit, écrans qui grésillent.</div>
+      </div>
+      <div class="box">
+        <h4>Classement</h4>
+        <div>Violence légère (piratage, tension). Pas de contenu explicite.</div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    Maquette réalisée à partir des captures du build 0.4.1 (pré-alpha). La bande-annonce est filmée dans le jeu par <code>tools/trailer.gd</code>. Les textes, le prix, les dates et la configuration sont des hypothèses de travail. La présentation s'inspire du format d'une page boutique sans reprendre de marque.
+  </footer>
+</div>
+
+<script>
+  const shots = [
+    ["hack", "Chaque dossier a un prix en temps, en bruit et en poids. Le d20 de sortie est affiché avant que tu ne bouges."],
+    ["duel", "Un rival est sur le serveur. Tuer son processus, le laisser faire, ou remonter sa session ?"],
+    ["night_vault", "THE COMBINATION : les indices sont dans leurs fichiers. Trois essais pour le coffre."],
+    ["night_trace", "THE HUNT : un chasseur traverse le réseau. Prends les données avant qu'il ne t'atteigne."],
+    ["night_defense", "HOLD THE LINE : le serveur d'un client est attaqué. Tiens jusqu'au bout."],
+    ["case", "La valise : ce que tu emportes ce soir, et ce que tu laisses."],
+    ["map", "La carte des contrats : une ville, un contrat, un piège."],
+    ["clean", "Sortie propre. La dernière lumière de l'étage s'éteint derrière toi."],
+    ["escape", "En fuite. Nouvelle identité, et le malus te suit."],
+    ["night_call", "PRETEXT CALL : une voix, un prétexte, un d20 à chaque réplique."],
+    ["debrief", "Le débrief : ce que la nuit t'a rapporté, et ce qu'elle t'a coûté."]
+  ];
+  const stage = document.getElementById("stage-img"), cap = document.getElementById("stage-cap"), bar = document.getElementById("thumbs");
+  const video = document.getElementById("stage-video"), tag = document.getElementById("stage-tag");
+  const select = (b) => { bar.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on"); };
+  // The trailer comes first, as on a store page; the screenshots follow.
+  const tb = document.createElement("button");
+  tb.className = "on";
+  tb.innerHTML = `<img src="img/trailer_poster.jpg" alt=""><span class="tri">▶</span>`;
+  tb.onclick = () => { stage.hidden = true; cap.hidden = true; video.hidden = false; tag.hidden = false; select(tb); video.play(); };
+  bar.appendChild(tb);
+  shots.forEach(([f, t]) => {
+    const b = document.createElement("button");
+    b.innerHTML = `<img src="img/${f}.jpg" alt="">`;
+    b.onclick = () => { video.pause(); video.hidden = true; tag.hidden = true; stage.hidden = false; cap.hidden = false; stage.src = `img/${f}.jpg`; cap.textContent = t; select(b); };
+    bar.appendChild(b);
+  });
+</script>
+</body>
+</html>
